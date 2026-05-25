@@ -1,0 +1,100 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<style>
+    body {
+        background-color: #f4f6f9;
+        font-family: Arial, sans-serif;
+    }
+
+    .main-container {
+        max-width: 900px;
+        margin: 40px auto;
+    }
+
+    .welcome-box {
+        background: linear-gradient(135deg, #007bff, #00c6ff);
+        color: white;
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        margin-bottom: 25px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .card-custom {
+        background: white;
+        border-radius: 15px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        transition: transform 0.2s;
+    }
+
+    .card-custom:hover {
+        transform: translateY(-5px);
+    }
+
+    .card-title {
+        color: #007bff;
+        margin-bottom: 15px;
+    }
+
+    ul {
+        padding-left: 20px;
+    }
+
+    li {
+        margin-bottom: 5px;
+    }
+
+    .days {
+        font-size: 22px;
+        color: #28a745;
+        font-weight: bold;
+    }
+</style>
+
+<div class="main-container">
+
+    <!-- Bienvenida -->
+    <div class="welcome-box">
+        <h1>Bienvenido a mi sitio web, @Model.visitante</h1>
+        <p>El día de hoy es: @Model.fecha</p>
+    </div>
+
+    <!-- Lista de visitantes -->
+    <div class="card-custom">
+        <h3 class="card-title">Visitantes</h3>
+
+        <ul>
+            @foreach (var i in Model.visitantes)
+            {
+                <li>@i</li>
+            }
+        </ul>
+    </div>
+
+    <!-- Antigüedad de la página -->
+    <div class="card-custom">
+        <h3 class="card-title"> Antigüedad de la página</h3>
+
+        <p>
+            <strong>Fecha de creación:</strong>
+            @Model.fechaCreacion.ToString("dd-MM-yyyy")
+        </p>
+
+        <p>
+            <strong>Fecha actual:</strong>
+            @DateTime.Now.ToString("dd-MM-yyyy")
+        </p>
+
+        <p class="days">
+            Esta página tiene @Model.diasDesdeCreacion días.
+        </p>
+    </div>
+
+</div>
